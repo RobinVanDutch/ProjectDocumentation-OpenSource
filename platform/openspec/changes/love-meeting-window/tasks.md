@@ -97,7 +97,7 @@
     - Остаток: визуально проверить вхождения в календаре на декабрь; окно «Новая встреча»
       (`CreateMeetingDialog`) всё ещё на legacy-разметке (`SettingRow` в нём нет).
 - [x] 5.8 **Планировщик создавал встречи.** Причина: `builder.createDoc(presentation.class.DocCreateExtension,
-    { ofClass: calendar.class.Event, apply: love.function.CreateMeeting, components: { body: MeetingData } })`
+  { ofClass: calendar.class.Event, apply: love.function.CreateMeeting, components: { body: MeetingData } })`
       в `models/love/src/index.ts` — в форме любого события была галка «Создать встречу»
       (`MeetingData.svelte`), и слот планировщика превращался во встречу. Появилось в коммите
       `16e6cd5e15`.
@@ -149,7 +149,7 @@
       разрыв, который читался как потерянное имя.
 - [x] 6.7 **Данные ответов с именами.** Модель: `Event.rsvpMembers?: RsvpMembers`
       (`plugins/calendar/src/index.ts`, `models/calendar/src/index.ts`), `RsvpMembers = { accepted,
-      tentative, declined: Ref<Person>[] }`. Расчёт: `collectRsvpAnswers(copies)` в
+    tentative, declined: Ref<Person>[] }`. Расчёт: `collectRsvpAnswers(copies)` в
       `plugins/calendar/src/utils.ts` (+ 4 теста в `src/__tests__/rsvp.test.ts`). Сервер:
       `rsvpSummaryTxes` (`server-plugins/calendar-resources/src/index.ts`) пишет `rsvpSummary` и
       `rsvpMembers` в мастер **и в каждую копию** — копия живёт в личном пространстве участника и иначе
@@ -213,7 +213,7 @@
 - [x] 8.2 **Ссылка и пароль не работали на стенде — устаревший образ love.** `GET /_love/meetingLink` и
       `POST /_love/meetingPassword` отвечали 404 (`Cannot GET /meetingLink`); в образе
       `intabiafusion/love:latest` (18.11) не было этих роутов (`grep meetingPassword
-      /usr/src/app/bundle.js` → 0). После `pnpm docker:build --to @hcengineering/pod-love` и
+    /usr/src/app/bundle.js` → 0). После `pnpm docker:build --to @hcengineering/pod-love` и
       `docker compose up -d --force-recreate --no-deps love` ссылка выдаётся
       (`http://localhost:8080/meetings/taVGNKsnmiDh`), пароль задаётся/меняется/снимается.
 
@@ -386,12 +386,11 @@
       (`eye-slash → notepad-pencil`).
 
 - [~] 8.8 Мелочи прогона.
-      **Исправлено:** `placeholder` поля названия в окне создания был `love.string.PermanentMeeting`
-      («Постоянная встреча», он же становился `aria-label`) — теперь `love.string.MeetingName`.
-      **Открыто:** комната в окне создания предзаполнена «Мой офис» (`let room = $myOffice?._id`) —
-      вопрос к макету, менять без решения владельца не стал; копирование ссылки подтверждается
-      статусом (`notifyCopied` → `setPlatformStatus`), отдельного тоста нет — тоже вопрос вкуса.
-
+  **Исправлено:** `placeholder` поля названия в окне создания был `love.string.PermanentMeeting`
+  («Постоянная встреча», он же становился `aria-label`) — теперь `love.string.MeetingName`.
+  **Открыто:** комната в окне создания предзаполнена «Мой офис» (`let room = $myOffice?._id`) —
+  вопрос к макету, менять без решения владельца не стал; копирование ссылки подтверждается
+  статусом (`notifyCopied` → `setPlatformStatus`), отдельного тоста нет — тоже вопрос вкуса.
 
 - [x] 8.15 **Комната видна в заголовке панели встречи.** `PermanentMeeting.room` заполняется, но нигде не
       показывается: заголовок панели — `EditBox` с названием, `div.title` — метка класса. Крошки строятся
@@ -402,8 +401,8 @@
           `love:class:Room|6b003156df403a6c4351d66b`.
 
 - [~] 8.16 **Атрибут `room` в панели встречи — не поддерживается панелью.** В модели помечен `@Prop(TypeRef(love.class.Room), ...)`,
-      но в списке атрибутов панели его нет: образ `intabiafusion/workspace:latest` собран 24.11, до
-      правок модели, а описание класса отдаёт сервер.
+  но в списке атрибутов панели его нет: образ `intabiafusion/workspace:latest` собран 24.11, до
+  правок модели, а описание класса отдаёт сервер.
     - [x] `pnpm docker:build --to @hcengineering/pod-workspace` (образ `ee4b214119`, 27.11 15:32),
           `dev-workspace-1` пересоздан `--no-deps`, nginx перезапущен.
     - [x] Проверено: атрибут в панели так и не появился — панель не выводит `Ref`-атрибуты без
@@ -419,7 +418,7 @@
     - Проверено: сохранение «Проверка 123» даёт один уровень JSON; испорченная запись
       `QA probe final23` развёрнута.
     - Внимание: dev-server на правку `description.ts` отвечает `[HMR] Cannot apply update. Need to do a
-      full reload!` — открытая вкладка держит старый код, нужен Ctrl+Shift+R.
+full reload!` — открытая вкладка держит старый код, нужен Ctrl+Shift+R.
 
 - [x] 8.18 **Описание в панели — текст, а не JSON.** `description` у встречи — строковый атрибут
       `core.class.Space`, и в него писался markup (`{"type":"doc",…}`), поэтому в aside был виден JSON.
@@ -454,17 +453,18 @@
 
 **Что получится.** В окне настроек встречи — одна секция «Доступ по ссылке» для владельца:
 
-| Поле | Источник | Поведение |
-|---|---|---|
-| Кто может начать | `meetingAccess.start` | Dropdown: «по ссылке» / «только участники» |
-| Пароль для гостей | `ctx.setGuestPassword` | «Задать» / «Сменить» / «Снять» — уже есть в форме |
-| Ссылка | `getEventMeetingLink(id, 'meeting')` | readonly + «Копировать», «Копировать с паролем» (если пароль задан) |
-| Отозвать ссылку | `revokePermanentMeetingLink` | с подтверждением, как в попапе |
+| Поле              | Источник                             | Поведение                                                           |
+| ----------------- | ------------------------------------ | ------------------------------------------------------------------- |
+| Кто может начать  | `meetingAccess.start`                | Dropdown: «по ссылке» / «только участники»                          |
+| Пароль для гостей | `ctx.setGuestPassword`               | «Задать» / «Сменить» / «Снять» — уже есть в форме                   |
+| Ссылка            | `getEventMeetingLink(id, 'meeting')` | readonly + «Копировать», «Копировать с паролем» (если пароль задан) |
+| Отозвать ссылку   | `revokePermanentMeetingLink`         | с подтверждением, как в попапе                                      |
 
 **Не переносится:** «После серии» и «Срок жизни ссылки» — у встречи нет серии и TTL (`offersSeriesSettings`
 в попапе и так отключён для встреч).
 
 **Открытые решения владельца.**
+
 1. Судьба `MeetingLinkPopup` для встречи: убрать кнопку «Настройки ссылки» из панели (всё в окне) или
    оставить как быстрый доступ. Для обычных событий календаря попап остаётся в любом случае.
 2. Пароль: оставить в форме только «Задать/Сменить/Снять» (как сейчас) или показать текст «Пароль задан»
@@ -502,6 +502,6 @@
       периоде. В writer (`updatePermanentMeetingWithSchedule`) поля взаимоисключающие: `$unset` несёт
       `repeatEvery` для разовой и `room` для повторяющейся, `room` пишется только при `period === undefined`.
     - Тесты: `clears the room of a repeating meeting`, `writes the room of a one-off meeting and clears the
-      old period` — 14/14 (`permanentMeetingSchedule.test.ts`); в фейк-клиент добавлен `updateDoc`.
+old period` — 14/14 (`permanentMeetingSchedule.test.ts`); в фейк-клиент добавлен `updateDoc`.
     - Проверено на стенде: у повторяющейся `11111111111111111111111` в окне нет строки «Переговорная»,
       `room` в документе отсутствует; у разовых выбор комнаты остался.
